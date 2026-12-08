@@ -27,14 +27,22 @@ test('links and group number come from community.json', () => {
   assert.ok(card('qq').includes(`href="${data.qq.url}"`))
   assert.ok(card('qq').includes(data.qq.group))
   assert.ok(card('pan').includes(`href="${data.pan.url}"`))
-  assert.match(data.wechat.url, /^https:\/\/weixin\.qq\.com\/g\//)
+  assert.match(data.wechat.url, /^https:\/\/(weixin\.qq\.com\/g\/|u\.wechat\.com\/)/)
 })
 
-test('the WeChat card carries its expiry and the page hides it once past', () => {
-  assert.match(data.wechat.expires, /^\d{4}-\d{2}-\d{2}$/)
-  assert.ok(card('wechat').includes(`data-expires="${data.wechat.expires}T00:00:00+08:00"`))
-  const [, m, d] = data.wechat.expires.split('-').map(Number)
-  assert.ok(card('wechat').includes(`${m} 月 ${d} 日前有效`))
+// 2026-12-08: the WeChat card holds the maintainer's personal account code
+// (u.wechat.com), so there is no 7-day rotation any more: no data-expires
+// attribute, no 「M 月 D 日前有效」 and no expired placeholder. A group code is
+// still supported; the page keeps the code that hides one after its date.
+test('the WeChat card is an account code that never expires', () => {
+  assert.equal(data.wechat.kind, 'account')
+  assert.equal(data.wechat.expires, undefined)
+  assert.match(data.wechat.url, /^https:\/\/u\.wechat\.com\//)
+  const wx = card('wechat')
+  assert.doesNotMatch(wx, /data-expires/)
+  assert.doesNotMatch(wx, /comm-exp/)
+  assert.doesNotMatch(wx, /日前有效/)
+  assert.match(wx, /扫码加微信/)
   assert.match(page, /setAttribute\('data-expired', ''\)/)
 })
 
