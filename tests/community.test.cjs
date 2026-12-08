@@ -48,6 +48,21 @@ test('lives in the hero: one chip per card, hover / tap / keyboard wired', () =>
   assert.match(page, /:focus-visible/)
 })
 
+// 2026-12-08: the card floats below the chips and is taller than the room the
+// hero has left, so the hero must not clip (it used to set overflow: hidden and
+// the buttons and note disappeared under #features-v2). The card's z-index can
+// only win the stacking order if nothing above it clips it.
+test('the hero does not clip the floating card', () => {
+  const heroCss = page
+    .slice(page.indexOf('/* ── Hero'), page.indexOf('/* Atmospheric backdrop'))
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+  assert.ok(heroCss.length > 50, 'hero rules not found')
+  assert.doesNotMatch(heroCss, /overflow:\s*(hidden|clip)/)
+  const home = read('assets/home.css')
+  assert.match(home, /\.comm-hero\s*{[^}]*z-index:\s*5/)
+  assert.match(home, /\.comm-panel\s*{[^}]*position:\s*absolute/)
+})
+
 // 2026-10-17: the tip code moved from a 614 KB PNG-in-SVG to a 4 KB PNG
 // generated from community.json, so it can be swapped with one command.
 test('every tip QR on the site is the generated PNG', () => {

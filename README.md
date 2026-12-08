@@ -111,6 +111,11 @@ link as a small PNG data URI (4-module quiet zone, whole px per module, padded
 to one 208px tile) and rewrites the cards between `<!-- community:start -->`
 and `<!-- community:end -->`. Never edit the cards by hand.
 
+**The floating card must be able to spill past the hero.** It is taller than the
+room left under the chips, so `.hero` (inline CSS in `index.html`) must not set
+`overflow: hidden`/`clip`: clipping cut the card's buttons and note off behind
+`#features-v2` (fixed 2026-12-08). `tests/community.test.cjs` guards it.
+
 **The WeChat group code expires after 7 days.** To rotate it (needs
 `brew install zbar imagemagick` and `npm install` once):
 
