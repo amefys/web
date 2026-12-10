@@ -155,6 +155,7 @@
 <script src="/assets/nav-more.js?v=1" defer></script>
 <link rel="stylesheet" href="/assets/coffee.css?v=1">
 <script src="/assets/coffee.js?v=1" defer></script>
+<script src="/assets/baidu-tongji.js" defer></script>
 </head>
 <body>
 
@@ -205,8 +206,7 @@
       <div class="eyebrow">更新日志</div>
       <h1>每个版本，改了什么</h1>
       <p>用大白话记录：新增了什么、修了什么、哪些还在 Beta 里试。稳定版会在应用内自动更新；Beta 版需要手动下载。</p>
-      <div class="updated" data-edition="global">最近更新：2026-11-25</div>
-      <template data-edition="cn"><div class="updated">最近更新：2026-11-25</div></template>
+      <div class="updated">最近更新：2026-12-11</div>
     </div>
 
     <!-- 赞助 -->
@@ -221,45 +221,156 @@
     </div>
 
     <!-- 两个频道 -->
-    <section class="channels" data-edition="global">
+    <section class="channels">
       <div class="channel">
-        <h3><span class="tag tag-stable">稳定版</span> 0.45.0</h3>
-        <p>大多数玩家用这个。装好之后有新版本会自动提示更新，不用回来重新下。<strong>7.42 装备数据已补齐</strong>：新增装备、中立宝物、短棍回归以及价格和配方调整都已更新。<strong>出装推荐不再推已移除装备</strong>。国内版账号页的购买识别码占位也修正了。</p>
+        <h3><span class="tag tag-stable">稳定版</span> 1.5.0</h3>
+        <p>买 Pro 不用再手动粘贴识别码了：在客户端点套餐，会直接打开爱发电的下单页，套餐已经选好，识别码也自动带进订单，付完款几秒内自动开通。</p>
         <div class="dl">
           <a class="primary" href="https://amefys.com/dl/AMEFYS-Setup.exe">Windows 安装包</a>
           <a href="https://amefys.com/dl/AMEFYS.dmg">macOS 安装包</a>
         </div>
-        <p class="channel-note">0.45.0 目前只更新 Windows；macOS 安装包仍为 0.44.0。</p>
+        <p class="channel-note">1.5.0 先发 Windows 版；macOS 安装包目前是 1.4.0。</p>
       </div>
       <div class="channel">
-        <h3><span class="tag tag-beta">Beta</span> 0.45.0-beta.0</h3>
-        <p><strong>正式版 0.45.0 已发布，优先装左边。</strong>这个 Beta 验证的是主菜单里的 BP 推荐、聊天翻译入口，以及融合模式选完人后退回悬浮窗；<strong>这些改动尚未并入 0.45.0 正式版。</strong></p>
+        <h3><span class="tag tag-beta">Beta</span> 暂无新包</h3>
+        <p><strong>0.45.0-beta.0 里的主菜单 BP / 聊天翻译入口已经并入 1.0.0</strong>，现在装稳定版就是最新的。Beta 频道下一次有验证版本时会在这里更新。</p>
         <div class="dl">
-          <a class="primary" href="https://amefys.com/dl/beta/AMEFYS-Setup.exe">Windows Beta</a>
+          <a class="primary" href="https://amefys.com/dl/beta/AMEFYS-Setup.exe">Windows Beta（旧）</a>
         </div>
-        <p class="channel-note">Beta 只发 Windows 版。macOS 请用上面的稳定版——Beta 主要是拿去实机验证 Windows 上的问题的，而每出一个 macOS 包要花掉十倍的构建额度，攒下来的额度留给正式版更划算。本次正式版也先更新 Windows。</p>
+        <p class="channel-note">Beta 只发 Windows 版；macOS 请用左边的稳定版。</p>
       </div>
     </section>
-    <template data-edition="cn"><section class="channels">
-      <div class="channel">
-        <h3><span class="tag tag-stable">稳定版</span> 0.45.0</h3>
-        <p>国内版账号、云同步、官网和手机 BP 都接入国内服务，安装包和自动更新从国内节点下载。<strong>7.42 装备数据已补齐</strong>：新增装备、中立宝物、短棍回归以及价格和配方调整都已更新。<strong>出装推荐不再推已移除装备</strong>，账号页的购买识别码占位也修正了。</p>
-        <div class="dl">
-          <a class="primary" href="/dl/AMEFYS-Setup.exe">Windows 安装包</a>
-          <a href="/dl/AMEFYS.dmg">macOS 安装包</a>
-        </div>
-        <p class="channel-note">0.45.0 目前只更新 Windows；macOS 安装包仍为 0.44.0。</p>
+
+    <!-- ── 1.5.0 ── -->
+    <article class="release" id="v1-5-0">
+      <header><h2>1.5.0</h2><span class="tag tag-stable">稳定版</span><span class="tag tag-latest">当前稳定版</span><span class="date">2026-12-11</span></header>
+      <p class="lead">购买 Pro 更省事，不会再因为忘填识别码而到不了账。</p>
+      <div class="group"><h4><span class="dot dot-new"></span>会员购买</h4>
+        <ul>
+          <li><strong>识别码自动带入：</strong>在「设置 → 账户」点月付 / 季付 / 年付，会直接打开爱发电的下单页，套餐已经选好，识别码也自动带进订单，不用再复制粘贴到留言里。</li>
+          <li><strong>替朋友买：</strong>在爱发电留言里填上朋友的识别码，就会开通到朋友的账号上。</li>
+        </ul>
       </div>
-      <div class="channel">
-        <h3><span class="tag tag-beta">Beta</span> 0.34.0-beta.2</h3>
-        <p><strong>正式版已经走到 0.45.0，比 Beta 新，装左边那个就行。</strong>Beta 通道要等下一轮新东西才会再往前走。</p>
-        <p class="channel-note">国内版请使用上面的稳定版；0.45.0 先更新 Windows，macOS 仍为 0.44.0。</p>
+    </article>
+
+    <!-- ── 1.4.0 ── -->
+    <article class="release" id="v1-4-0">
+      <header><h2>1.4.0</h2><span class="tag tag-stable">稳定版</span><span class="date">2026-12-10</span></header>
+      <p class="lead">适配 7.42 客户端，新英雄贝格至友上线。</p>
+      <div class="group"><h4><span class="dot dot-new"></span>新增</h4>
+        <ul>
+          <li><strong>新英雄：</strong>BP 推荐、英雄识别和数据库都加入了贝格至友，数据随 7.42 客户端更新。</li>
+          <li><strong>手机拍照识别 BP：</strong>识别库按 128 位英雄重新制作。</li>
+        </ul>
       </div>
-    </section></template>
+      <div class="group"><h4><span class="dot dot-fix"></span>修复</h4>
+        <ul>
+          <li>聊天翻译不再把平常说的「回家」当成回城卷轴，买活相关的说法也译得更完整。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ── 1.3.0 ── -->
+    <article class="release" id="v1-3-0">
+      <header><h2>1.3.0</h2><span class="tag tag-stable">稳定版</span><span class="date">2026-12-06</span></header>
+      <div class="group"><h4><span class="dot dot-fix"></span>修复</h4>
+        <ul>
+          <li>自动接受匹配时，悬浮窗不再挡住「接受」按钮的识别和点击。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ── 1.2.0 ── -->
+    <article class="release" id="v1-2-0">
+      <header><h2>1.2.0</h2><span class="tag tag-stable">稳定版</span><span class="date">2026-12-02</span></header>
+      <p class="lead">翻译反馈上线，社区词表补齐。</p>
+      <div class="group"><h4><span class="dot dot-new"></span>聊天翻译</h4>
+        <ul>
+          <li><strong>译文反馈：</strong>每条有译文的消息旁新增反馈按钮，可选择翻译不准、翻译太慢、术语 / 英雄名错误、语气不对或其他问题；登录后提交。</li>
+          <li><strong>社区词表：</strong>补齐 DOTA 常用术语、缩写和社区黑话，让翻译更贴近实际对局里的说法。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ── 1.1.2 ── -->
+    <article class="release" id="v1-1-2">
+      <header><h2>1.1.2</h2><span class="tag tag-stable">稳定版</span><span class="date">2026-11-30</span></header>
+      <p class="lead">翻译优化。</p>
+      <div class="group"><h4><span class="dot dot-new"></span>优化</h4>
+        <ul>
+          <li><strong>聊天翻译：</strong>DOTA 术语、缩写和常用句式更贴近实际对局里的说法。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ── 1.1.1 ── -->
+    <article class="release" id="v1-1-1">
+      <header><h2>1.1.1</h2><span class="tag tag-stable">稳定版</span><span class="date">2026-11-28</span></header>
+      <p class="lead">自动接受匹配的开关不再自己关：只要软件还开着，就保持你设的状态。</p>
+
+      <div class="group"><h4><span class="dot dot-fix"></span>修复</h4>
+        <ul>
+          <li><strong>开关一直保持：</strong>以前进入下一局、DOTA 退出、或者连续 60 分钟没匹配到，都会把自动接受自动关掉。现在这三个都不会再关它——只有你自己关掉开关，或者退出软件，才会停。新开一局时它只是暂停扫描，不会把设置清掉。</li>
+          <li><strong>设置页的说明同步改了：</strong>写清楚「开着就一直有效，直到手动关掉或退出软件」，和实际行为一致。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ── 1.1.0 ── -->
+    <article class="release" id="v1-1-0">
+      <header><h2>1.1.0</h2><span class="tag tag-stable">稳定版</span><span class="date">2026-11-28</span></header>
+      <p class="lead">关掉 AI 玩伴就是真的安静了；AI 出装建议不再推荐你已经买过的装备。</p>
+
+      <div class="group"><h4><span class="dot dot-fix"></span>修复</h4>
+        <ul>
+          <li><strong>关掉玩伴就彻底安静：</strong>以前关掉 AI 玩伴的窗口后，悬浮窗里的小人会接着替她把击杀、阵亡这些话说出来。现在只要角色是关着的，就没有任何声音；「静音」仍然只控制小人自己的音量，气泡照常显示。</li>
+          <li><strong>AI 出装建议过滤已购：</strong>AI 建议现在会先刨掉你已经拥有的装备——背包里的、在信使身上或掉在地上的（90 秒内）、以及已经合成成装的那些组件。之前只是提示词里请它别推荐，模型偶尔会忽略；这次是在结果上强制过滤。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- ── 1.0.0 ── -->
+    <article class="release" id="v1-0-0">
+      <header><h2>1.0.0</h2><span class="tag tag-stable">稳定版</span><span class="date">2026-11-28</span></header>
+      <p class="lead">正式版：对局复盘、自动接受比赛和 AI 玩伴一起上线。</p>
+
+      <div class="group"><h4><span class="dot dot-new"></span>新增</h4>
+        <ul>
+          <li><strong>对局复盘：</strong>历史页打开一局，能看到分路、装备到手时间、逐分钟补刀和 GPM 曲线，死亡也在时间轴上标出来。</li>
+          <li><strong>自动接受比赛：</strong>找到比赛后显示 3 秒倒计时，自动点「接受」。可以在「设置 → 实验室」随时关掉，关掉后它就是普通的弹窗提醒。</li>
+          <li><strong>AI 玩伴（国内版）：</strong>国内版 Windows 中文界面里的 AI 角色，能聊天、赛后点评、主动开口，语音由她自己的声音播报。Pro 会员每天 1,000 字，免费账号登录后可以先聊 50 条。</li>
+          <li><strong>主菜单的 BP 推荐和聊天翻译入口：</strong>就是 0.45.0-beta.0 里验证的那两个侧边栏入口，现在并进正式版。</li>
+        </ul>
+      </div>
+
+      <div class="group"><h4><span class="dot dot-new"></span>说明</h4>
+        <ul>
+          <li><strong>上线首月优惠：</strong>Pro 月付 ¥15、季付 ¥40.5、年付 ¥150，2026-12-28 起恢复原价 ¥18.8 / ¥50.8 / ¥188；已经买到的时长不受影响。</li>
+          <li><strong>版本号：</strong>这一版从 0.46 直接记为 1.0.0——功能已经齐了，不再按 0.x 发。</li>
+        </ul>
+      </div>
+
+      <div class="callout">同日还有一个 0.46.0 的过渡版本，内容已经并入 1.0.0；装了 0.46.0 的用户会自动升到 1.1.0。</div>
+    </article>
+
+    <!-- ── 0.46.0 ── -->
+    <article class="release" id="v0-46-0">
+      <header><h2>0.46.0</h2><span class="tag tag-stable">稳定版</span><span class="date">2026-11-28</span></header>
+      <p class="lead">当天的过渡版本：AI 玩伴、对局复盘、自动接受比赛第一次发布。</p>
+
+      <div class="group"><h4><span class="dot dot-new"></span>新增</h4>
+        <ul>
+          <li><strong>AI 玩伴（国内版 beta）：</strong>聊天、赛后点评、主动开口和语音播报。</li>
+          <li><strong>对局复盘与自动接受比赛：</strong>同上，0.46.0 已经带上。</li>
+        </ul>
+      </div>
+
+      <div class="callout">它的内容已并入 1.0.0；装 0.46.0 的用户会自动升到 1.1.0。</div>
+    </article>
 
     <!-- ── 0.45.0 ── -->
     <article class="release" id="v0-45-0">
-      <header><h2>0.45.0</h2><span class="tag tag-stable">稳定版</span><span class="tag tag-latest">当前稳定版</span><span class="date">2026-11-24</span></header>
+      <header><h2>0.45.0</h2><span class="tag tag-stable">稳定版</span><span class="date">2026-11-24</span></header>
       <p class="lead">补齐 7.42 的装备、价格和配方，出装推荐不再出现已经移除的装备。</p>
 
       <div class="group"><h4><span class="dot dot-new"></span>改进</h4>
@@ -280,7 +391,7 @@
     </article>
 
     <!-- ── 0.45.0-beta.0 ── -->
-    <article class="release beta" id="v0-45-0-beta-0" data-edition="global">
+    <article class="release beta" id="v0-45-0-beta-0">
       <header><h2>0.45.0-beta.0</h2><span class="tag tag-beta">Beta</span><span class="date">2026-11-24</span></header>
       <p class="lead">BP 推荐和聊天翻译，在主菜单就能直接打开。</p>
 
@@ -348,7 +459,6 @@
           <li><strong>识别聊天不再让软件闪退：</strong>点离线识别的「试一次」或进对局时，个别电脑上软件会直接关掉。现在识别出问题只会弹个提示，软件照常用。</li>
         </ul>
       </div>
-      <template data-edition="cn"><div class="callout">国内版的崩溃报告从这一版起默认开启，帮我们找到闪退原因；不想发送可以在 设置 → 账号与数据 里关掉。</div></template>
     </article>
 
     <!-- ── 0.40.0 ── -->
@@ -441,26 +551,6 @@
 
       <div class="callout">识别聊天截的图只在你的电脑上处理，不保存、不上传。译文显示的时候，被它盖住的那一小块游戏画面点不到，点 × 或等它自动消失就好。</div>
     </article>
-
-    <template data-edition="cn"><!-- ── 0.36.0 ── -->
-    <article class="release" id="v0-36-0">
-      <header><h2>0.36.0</h2><span class="tag tag-stable">稳定版</span><span class="date">2026-10-29</span></header>
-      <p class="lead">国内版账号、下载和更新全面接入国内服务，并修正了账号界面的几处显示问题。</p>
-      <div class="group"><h4><span class="dot dot-new"></span>新增</h4>
-        <ul>
-          <li><strong>国内版账号：</strong>注册、登录、邮箱验证码、云同步和账号迁移都接入国内服务；国内版与国际版账号互相独立。</li>
-          <li><strong>国内官网和手机 BP：</strong>全中文页面，手机 BP 与桌面版使用同一个国内版账号。</li>
-          <li><strong>国内下载与自动更新：</strong>Windows 和 macOS 安装包、更新清单、皮肤与 BP 数据都通过国内 OSS 和 CDN 分发。</li>
-        </ul>
-      </div>
-      <div class="group"><h4><span class="dot dot-fix"></span>修复</h4>
-        <ul>
-          <li><strong>版本标识和按钮样式：</strong>版本标识移到 AMEFYS 名称下方，不再挤成多行；账号迁移按钮和账号页的「国内版」标识也不再逐字换行。</li>
-          <li><strong>手机 BP 注册：</strong>收到注册邮件后可以直接在页面输入验证码，不再需要寻找邮件链接。</li>
-        </ul>
-      </div>
-      <div class="callout">国内版目前暂不开放 PRO 购买，只展示会员权益；已有会员的有效期和权益不受影响。</div>
-    </article></template>
 
     <!-- ── 0.35.0 ── -->
     <article class="release" id="v0-35-0">

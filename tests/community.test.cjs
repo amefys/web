@@ -27,14 +27,22 @@ test('links and group number come from community.json', () => {
   assert.ok(card('qq').includes(`href="${data.qq.url}"`))
   assert.ok(card('qq').includes(data.qq.group))
   assert.ok(card('pan').includes(`href="${data.pan.url}"`))
-  assert.match(data.wechat.url, /^https:\/\/weixin\.qq\.com\/g\//)
+  assert.match(data.wechat.url, /^https:\/\/(weixin\.qq\.com\/g\/|u\.wechat\.com\/)/)
 })
 
-test('the WeChat card carries its expiry and the page hides it once past', () => {
-  assert.match(data.wechat.expires, /^\d{4}-\d{2}-\d{2}$/)
-  assert.ok(card('wechat').includes(`data-expires="${data.wechat.expires}T00:00:00+08:00"`))
-  const [, m, d] = data.wechat.expires.split('-').map(Number)
-  assert.ok(card('wechat').includes(`${m} 月 ${d} 日前有效`))
+// 2026-12-08: the WeChat card holds the maintainer's personal account code
+// (u.wechat.com), so there is no 7-day rotation any more: no data-expires
+// attribute, no 「M 月 D 日前有效」 and no expired placeholder. A group code is
+// still supported; the page keeps the code that hides one after its date.
+test('the WeChat card is an account code that never expires', () => {
+  assert.equal(data.wechat.kind, 'account')
+  assert.equal(data.wechat.expires, undefined)
+  assert.match(data.wechat.url, /^https:\/\/u\.wechat\.com\//)
+  const wx = card('wechat')
+  assert.doesNotMatch(wx, /data-expires/)
+  assert.doesNotMatch(wx, /comm-exp/)
+  assert.doesNotMatch(wx, /日前有效/)
+  assert.match(wx, /扫码加微信/)
   assert.match(page, /setAttribute\('data-expired', ''\)/)
 })
 
@@ -46,6 +54,21 @@ test('lives in the hero: one chip per card, hover / tap / keyboard wired', () =>
   assert.match(page, /e\.key === 'Escape'/)
   // a tap focuses too: focus must only open for the keyboard, or a tap could never close
   assert.match(page, /:focus-visible/)
+})
+
+// 2026-12-08: the card floats below the chips and is taller than the room the
+// hero has left, so the hero must not clip (it used to set overflow: hidden and
+// the buttons and note disappeared under #features-v2). The card's z-index can
+// only win the stacking order if nothing above it clips it.
+test('the hero does not clip the floating card', () => {
+  const heroCss = page
+    .slice(page.indexOf('/* ── Hero'), page.indexOf('/* Atmospheric backdrop'))
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+  assert.ok(heroCss.length > 50, 'hero rules not found')
+  assert.doesNotMatch(heroCss, /overflow:\s*(hidden|clip)/)
+  const home = read('assets/home.css')
+  assert.match(home, /\.comm-hero\s*{[^}]*z-index:\s*5/)
+  assert.match(home, /\.comm-panel\s*{[^}]*position:\s*absolute/)
 })
 
 // 2026-10-17: the tip code moved from a 614 KB PNG-in-SVG to a 4 KB PNG

@@ -103,7 +103,7 @@ Rules when touching them:
 
 ## Player groups (`#community` on the homepage)
 
-Three chips under the hero buttons — QQ group, WeChat group, 123pan mirror.
+Three chips under the hero buttons — QQ group, WeChat account, 123pan mirror.
 Mouse: hovering a chip floats its card (no layout shift); touch: a tap opens
 it in the flow; keyboard: focus shows it, Esc hides. `assets/community.json` is the
 single source; `scripts/community-qr.mjs` decodes a screenshot, re-encodes each
@@ -111,16 +111,24 @@ link as a small PNG data URI (4-module quiet zone, whole px per module, padded
 to one 208px tile) and rewrites the cards between `<!-- community:start -->`
 and `<!-- community:end -->`. Never edit the cards by hand.
 
-**The WeChat group code expires after 7 days.** To rotate it (needs
+**The floating card must be able to spill past the hero.** It is taller than the
+room left under the chips, so `.hero` (inline CSS in `index.html`) must not set
+`overflow: hidden`/`clip`: clipping cut the card's buttons and note off behind
+`#features-v2` (fixed 2026-12-08). `tests/community.test.cjs` guards it.
+
+**The WeChat card is a personal account code, not a group code** (2026-12-08):
+`assets/community.json` stores `kind: "account"` and no `expires`, so the card
+carries no 「M 月 D 日前有效」 line and no expired placeholder — nothing to rotate.
+To swap it, run the command below on the QR from 微信 →「我的二维码」(needs
 `brew install zbar imagemagick` and `npm install` once):
 
 ```sh
-npm run community -- wechat ~/Downloads/new-wechat-code.png        # expires = today + 7 (China time)
-npm run community -- wechat shot.png --expires 2026-10-30          # or the date printed under the code
-npm test && git commit -am "chore(site): rotate WeChat group code" && git push
+npm run community -- wechat ~/Downloads/my-wechat-qr.png   # u.wechat.com → account code
+npm run community -- wechat shot.png --expires 2026-10-30  # weixin.qq.com/g/ → group code
 ```
 
-Past the expiry date the page hides the code by itself and points to the QQ
+A group code still works: `kind: "group"` plus `expires` brings back the 7-day
+label, and past that date the page hides the code by itself and points to the QQ
 group, so a missed rotation never shows a dead code. `npm run community --
 --check` exits 1 when `index.html` is stale. Same command with `qq` / `pan`
 and a screenshot or URL for the other two.

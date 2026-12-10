@@ -304,6 +304,7 @@ function shell({ title, description, canonical, body, lang = 'zh', note = '', br
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="/assets/icon.svg?v=2">
 ${breadcrumb ? breadcrumbLd(breadcrumb) : ''}
+<script src="/assets/baidu-tongji.js" defer></script>
 ${HEAD_STYLE}
 </head><body>
 ${nav()}
@@ -654,6 +655,7 @@ function renderSitemap(heroFiles, itemFiles, prev = new Map()) {
     { loc: `${SITE}/guides/vb-cable/`, priority: '0.7' },
     { loc: `${SITE}/studio/`, priority: '0.6' },
     { loc: `${SITE}/blog/`, priority: '0.7' },
+    { loc: `${SITE}/blog/afdian-payment-integration.html`, priority: '0.6' },
     { loc: `${SITE}/blog/china-reachability.html`, priority: '0.6' },
     { loc: `${SITE}/blog/electron-overlay-pitfalls.html`, priority: '0.6' },
     { loc: `${SITE}/blog/ai-assisted-dev-rules.html`, priority: '0.6' },

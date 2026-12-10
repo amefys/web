@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Homepage "玩家群" section: QQ group, WeChat group, cloud-drive mirror.
+// Homepage "玩家群" section: QQ group, WeChat account code, cloud-drive mirror.
 //
 // assets/community.json is the single source. This script renders it into
 // index.html between <!-- community:start --> and <!-- community:end -->,
@@ -13,8 +13,9 @@
 //
 //   node scripts/community-qr.mjs                 re-render from the JSON
 //   node scripts/community-qr.mjs --check         exit 1 if index.html is stale
-//   node scripts/community-qr.mjs wechat <shot>   new WeChat group code (expires in 7 days)
-//   node scripts/community-qr.mjs wechat <shot> --expires 2026-10-30
+//   node scripts/community-qr.mjs wechat <shot|url>
+//        u.wechat.com link      → personal account code, never expires
+//        weixin.qq.com/g/ link  → group code, expires in 7 days (--expires 2026-10-30)
 //   node scripts/community-qr.mjs qq|pan <shot|url>
 //   node scripts/community-qr.mjs tip <shot|wxp://…>   WeChat tip code → assets/qr-tip.png
 //
@@ -45,7 +46,7 @@ const START = '<!-- community:start -->'
 const END = '<!-- community:end -->'
 const HOSTS = {
   qq: /^https:\/\/qm\.qq\.com\//,
-  wechat: /^https:\/\/weixin\.qq\.com\/g\//,
+  wechat: /^https:\/\/(weixin\.qq\.com\/g\/|u\.wechat\.com\/)/,
   pan: /^https:\/\/[\w.-]*123pan\.(cn|com)\//,
   tip: /^wxp:\/\//
 }
@@ -116,6 +117,9 @@ const icon = (k) =>
 
 async function render(data) {
   const [qq, wx, pan] = await Promise.all([qr(data.qq.url), qr(data.wechat.url), qr(data.pan.url)])
+  // A personal account code (加好友) has no expiry; only group codes do, and
+  // only those get the "10 月 23 日前有效" label and the expired placeholder.
+  const wxAccount = data.wechat.kind === 'account' || !data.wechat.expires
   // phones: actions above the code (nobody can scan their own screen); the
   // stylesheet reorders and swaps the desktop / phone hint
   const card = ({ key, title, sub, code, alt, extra = '', actions = '', desk, phone, attrs = '' }) => `
@@ -131,7 +135,7 @@ async function render(data) {
   const chip = (key, label) =>
     `<button type="button" class="comm-chip" data-comm-open="${key}" aria-expanded="false" aria-controls="comm-panel">${icon(key)}${label}</button>`
   return `${START}
-      <div class="comm-chips"><span class="comm-chips-label">加入玩家群</span>${chip('qq', 'QQ 群')}${chip('wechat', '微信群')}${chip('pan', '网盘下载')}</div>
+      <div class="comm-chips"><span class="comm-chips-label">加入玩家群</span>${chip('qq', 'QQ 群')}${chip('wechat', wxAccount ? '微信' : '微信群')}${chip('pan', '网盘下载')}</div>
       <div class="comm-panel" id="comm-panel" hidden>
       <div class="comm-grid">${card({
         key: 'qq',
@@ -144,13 +148,17 @@ async function render(data) {
         phone: '点「打开 QQ 加群」直接跳到 QQ；也可以复制群号到 QQ 里搜。进群后在<b>群文件</b>里也能下载安装包。'
       })}${card({
         key: 'wechat',
-        title: '微信群',
-        sub: `Amefys 交流群<span class="comm-exp"> · ${expiryLabel(data.wechat.expires)}</span>`,
+        title: wxAccount ? '微信' : '微信群',
+        sub: wxAccount
+          ? '扫码加微信，我拉你进玩家群'
+          : `Amefys 交流群<span class="comm-exp"> · ${expiryLabel(data.wechat.expires)}</span>`,
         code: wx,
-        alt: 'AMEFYS 微信交流群二维码',
-        attrs: ` data-expires="${data.wechat.expires}T00:00:00+08:00"`,
-        extra: '\n          <p class="comm-expired">这张二维码已过期，新的马上换上。着急的话先加 QQ 群。</p>',
-        desk: '用微信「扫一扫」扫码进群。',
+        alt: wxAccount ? 'AMEFYS 微信二维码' : 'AMEFYS 微信交流群二维码',
+        attrs: wxAccount ? '' : ` data-expires="${data.wechat.expires}T00:00:00+08:00"`,
+        extra: wxAccount
+          ? ''
+          : '\n          <p class="comm-expired">这张二维码已过期，新的马上换上。着急的话先加 QQ 群。</p>',
+        desk: wxAccount ? '用微信「扫一扫」加我微信，我拉你进玩家群。' : '用微信「扫一扫」扫码进群。',
         phone: '在微信里打开本页：长按二维码识别。在其他浏览器里：长按保存到相册，再到微信「扫一扫」右上角选这张图。'
       })}${card({
         key: 'pan',
@@ -199,13 +207,24 @@ async function main() {
     if (!HOSTS[cmd].test(url)) throw new Error(`${cmd}: unexpected link ${url}`)
     data[cmd] = { ...data[cmd], url }
     if (cmd === 'wechat') {
-      const i = rest.indexOf('--expires')
-      const exp = i >= 0 ? rest[i + 1] : inSevenDays()
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(exp || '')) throw new Error(`bad --expires ${exp}`)
-      data.wechat.expires = exp
+      // Personal account codes (加好友) never expire, so they carry no date.
+      if (/^https:\/\/u\.wechat\.com\//.test(url)) {
+        data.wechat = { kind: 'account', url }
+      } else {
+        const i = rest.indexOf('--expires')
+        const exp = i >= 0 ? rest[i + 1] : inSevenDays()
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(exp || '')) throw new Error(`bad --expires ${exp}`)
+        data.wechat = { kind: 'group', url, expires: exp }
+      }
     }
     writeFileSync(DATA, JSON.stringify(data, null, 2) + '\n')
-    console.log(`${cmd}: ${url}${cmd === 'wechat' ? ` (expires ${data.wechat.expires})` : ''}`)
+    const note =
+      cmd === 'wechat'
+        ? data.wechat.kind === 'account'
+          ? ' (personal account code, no expiry)'
+          : ` (group code, expires ${data.wechat.expires})`
+        : ''
+    console.log(`${cmd}: ${url}${note}`)
   }
   if (data.tip?.url && cmd !== '--check') {
     await tipPng(data.tip.url)
