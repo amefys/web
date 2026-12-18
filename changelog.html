@@ -206,7 +206,7 @@
       <div class="eyebrow">更新日志</div>
       <h1>每个版本，改了什么</h1>
       <p>用大白话记录：新增了什么、修了什么、哪些还在 Beta 里试。稳定版会在应用内自动更新；Beta 版需要手动下载。</p>
-      <div class="updated">最近更新：2026-12-17</div>
+      <div class="updated">最近更新：2026-12-18</div>
     </div>
 
     <!-- 赞助 -->
@@ -223,13 +223,13 @@
     <!-- 两个频道 -->
     <section class="channels">
       <div class="channel">
-        <h3><span class="tag tag-stable">稳定版</span> 1.7.0</h3>
-        <p>翻译语言一眼就能找到：收到的和发出的分开设，悬浮窗里也能直接改。</p>
+        <h3><span class="tag tag-stable">稳定版</span> 1.8.0</h3>
+        <p>翻译引擎默认回系统，API 密钥入口直接送到；关于页也换上了新 logo。</p>
         <div class="dl">
           <a class="primary" href="https://amefys.com/dl/AMEFYS-Setup.exe">Windows 安装包</a>
           <a href="https://amefys.com/dl/AMEFYS.dmg">macOS 安装包</a>
         </div>
-        <p class="channel-note">1.7.0 先发 Windows 版；macOS 安装包目前是 1.4.0。</p>
+        <p class="channel-note">1.8.0 先发 Windows 版；macOS 安装包目前是 1.4.0。</p>
       </div>
       <div class="channel">
         <h3><span class="tag tag-beta">Beta</span> 暂无新包</h3>
@@ -241,9 +241,33 @@
       </div>
     </section>
 
+    <!-- ── 1.8.0 ── -->
+    <article class="release" id="v1-8-0">
+      <header><h2>1.8.0</h2><span class="tag tag-stable">稳定版</span><span class="tag tag-latest">当前稳定版</span><span class="date">2026-12-18</span></header>
+      <p class="lead">翻译引擎的默认状态和 API 密钥入口都改清楚了，关于页也换上了新 logo。</p>
+      <div class="group"><h4><span class="dot dot-fix"></span>翻译设置</h4>
+        <ul>
+          <li><strong>翻译引擎默认回「系统默认」：</strong>老版本留下的「自带 Key」设置如果根本没存过 API 密钥，升级后会自动回到系统翻译，不再显示成 DeepSeek 却一句也翻不出来。</li>
+          <li><strong>API 密钥入口直接送到：</strong>展开「翻译引擎」会多一个「去填写 API 密钥」按钮，点一下跳到「账号与数据 → 高级 · 翻译 API 密钥」并自动展开。</li>
+          <li><strong>入口改了个名字：</strong>账号与数据里的「高级 · 自托管 Supabase」改叫「高级 · 翻译 API 密钥」，不用再猜翻译密钥藏在哪里。</li>
+          <li><strong>换引擎真的会切过去了：</strong>选自带 Key 的引擎时会同时切到自带 Key 路由；之前只改了引擎、没有切路由，看起来怎么点都没反应。</li>
+        </ul>
+      </div>
+      <div class="group"><h4><span class="dot dot-new"></span>外观</h4>
+        <ul>
+          <li><strong>关于页的新 logo：</strong>换成和主界面侧栏一样的新品牌标记——深色底、金色描边和金色字形，不再是之前那块金色方形旧标志。</li>
+        </ul>
+      </div>
+      <div class="group"><h4><span class="dot dot-fix"></span>说明</h4>
+        <ul>
+          <li>上一回国内站先更新了 1.7.0 的更新日志，但安装包还是 1.6.0；现在已修正，国内版安装包会与版本号一致。</li>
+        </ul>
+      </div>
+    </article>
+
     <!-- ── 1.7.0 ── -->
     <article class="release" id="v1-7-0">
-      <header><h2>1.7.0</h2><span class="tag tag-stable">稳定版</span><span class="tag tag-latest">当前稳定版</span><span class="date">2026-12-17</span></header>
+      <header><h2>1.7.0</h2><span class="tag tag-stable">稳定版</span><span class="date">2026-12-17</span></header>
       <p class="lead">翻译语言现在一眼就能找到，收到的和发出的还能分开设。</p>
       <div class="group"><h4><span class="dot dot-new"></span>聊天翻译</h4>
         <ul>
