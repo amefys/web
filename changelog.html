@@ -206,7 +206,7 @@
       <div class="eyebrow">更新日志</div>
       <h1>每个版本，改了什么</h1>
       <p>用大白话记录：新增了什么、修了什么、哪些还在 Beta 里试。稳定版会在应用内自动更新；Beta 版需要手动下载。</p>
-      <div class="updated">最近更新：2026-12-18</div>
+      <div class="updated">最近更新：2026-12-25</div>
     </div>
 
     <!-- 赞助 -->
@@ -231,15 +231,52 @@
         </div>
         <p class="channel-note">1.7.3 先发 Windows 版；macOS 安装包目前是 1.4.0。</p>
       </div>
-      <div class="channel">
-        <h3><span class="tag tag-beta">Beta</span> 暂无新包</h3>
-        <p><strong>现在没有新的 Beta 包</strong>，装稳定版就是最新的。Beta 频道下一次有验证版本时会在这里更新。</p>
+      <div class="channel" data-edition="global">
+        <h3><span class="tag tag-beta">Beta</span> 1.8.0-beta.1</h3>
+        <p>界面整体翻新；聊天翻译进了左侧菜单，首页显示真实段位。</p>
         <div class="dl">
-          <a class="primary" href="https://amefys.com/dl/beta/AMEFYS-Setup.exe">Windows Beta（旧）</a>
+          <a class="primary" href="https://amefys.com/dl/beta/AMEFYS-Setup.exe">Windows Beta</a>
         </div>
         <p class="channel-note">Beta 只发 Windows 版；macOS 请用左边的稳定版。</p>
       </div>
+      <template data-edition="cn"><div class="channel">
+        <h3><span class="tag tag-beta">Beta</span> 1.8.0-beta.0</h3>
+        <p>国内版只有一个更新通道：这一版已经通过应用内更新推送，左边的 Windows 安装包也是它。</p>
+        <p class="channel-note">内容和下面的 1.8.0-beta.1 相同，只是首页那一格还没换成真实段位。</p>
+      </div></template>
     </section>
+
+    <!-- ── 1.8.0-beta.1 ── -->
+    <article class="release beta" id="v1-8-0-beta-1">
+      <header><h2>1.8.0-beta.1</h2><span class="tag tag-beta">Beta</span><span class="date">2026-12-25</span></header>
+      <p class="lead">界面整体翻新；聊天翻译进了左侧菜单，首页显示真实段位。</p>
+      <div class="group"><h4><span class="dot dot-new"></span>界面</h4>
+        <ul>
+          <li><strong>整体翻新：</strong>首页、游戏中、对局记录、资料库和设置重新排版，按钮和选中状态统一。</li>
+          <li><strong>聊天翻译进了左侧菜单：</strong>不用再进设置里找。</li>
+          <li><strong>资料库并到对局记录里：</strong>在顶部切换。</li>
+          <li><strong>选中的项目有一道光：</strong>从上方打下来，颜色跟随皮肤。</li>
+          <li><strong>首页显示真实段位：</strong>比如「传奇 3 星」。原来那一格的「天梯分」如果是从 OpenDota 读来的，其实是 OpenDota 自己的评分，不是游戏里的天梯分，现在不再放在首页。</li>
+        </ul>
+      </div>
+      <div class="group"><h4><span class="dot dot-new"></span>悬浮窗和设置</h4>
+        <ul>
+          <li><strong>悬浮窗：</strong>标签更清楚，聊天像聊天软件一样左右分开；锁在聊天页右下角。</li>
+          <li><strong>设置：</strong>分成三组，可以搜索；去掉了「进游戏时自动显示」这个没有实际作用的开关。</li>
+          <li><strong>Windows 上更细致：</strong>启动不再闪一下冷色，下拉列表和悬停提示跟随皮肤，小字不再全是粗体。</li>
+        </ul>
+      </div>
+      <div class="group"><h4><span class="dot dot-fix"></span>修复</h4>
+        <ul>
+          <li>没分出胜负的对局不再显示成失败；出装进度条的计算和悬浮窗一致。</li>
+        </ul>
+      </div>
+      <template data-edition="cn"><div class="group"><h4><span class="dot dot-note"></span>须知</h4>
+        <ul>
+          <li>国内版通过应用内更新收到的是 1.8.0-beta.0：内容相同，只是首页那一格还没换成真实段位。</li>
+        </ul>
+      </div></template>
+    </article>
 
     <!-- ── 1.7.3 ── -->
     <article class="release" id="v1-7-3">
