@@ -140,7 +140,7 @@ test('the amefys.cn mirror may post cross-origin; other origins get no CORS gran
 
 test('the page posts to the Worker and keeps the email fallback', () => {
   const fs = require('node:fs'); const path = require('node:path')
-  const html = fs.readFileSync(path.join(__dirname, '..', 'studio', 'index.html'), 'utf8')
+  const html = fs.readFileSync(path.join(__dirname, '..', '_studio', 'index.html'), 'utf8')
   assert.match(html, /fetch\('\/api\/studio'/)
   assert.match(html, /name="website"/, 'honeypot field present')
   assert.match(html, /mailto:amefys@gmail\.com/, 'email address stays on the page as a fallback')

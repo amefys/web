@@ -44,13 +44,15 @@ every release cut in the `amefys` repo:
 Download links stay channel-relative (`/dl/...`, `/dl/beta/...`) so they
 never need editing.
 
-## Studio page (`studio/`) is amefys.cn only
+## Studio page (`_studio/`) is amefys.cn only
 
 Paddle (card and PayPal checkout on amefys.com) rejected the domain on 2026-12-27 because it
 offered consulting, which its acceptable use policy does not allow on a selling domain. So
-amefys.com no longer serves `studio/`: `pages.yml` deletes the directory before publishing, and
-every link to it sits in a `<template data-edition="cn">` so only amefys.cn shows it. The source
-stays here because the mainland mirror is built from this tree. `tests/paddle-policies.test.cjs`
+amefys.com no longer serves the page: its source lives in `_studio/`, and GitHub Pages builds
+this repo with Jekyll, which does not publish directories that start with an underscore (the
+same reason `_generator/` is not on the site — so never add a `.nojekyll`). The mainland mirror
+(`scripts/cn/mirror-site.ts` in the `amefys` repo) publishes `_studio/` as amefys.cn's `studio/`,
+and every link to it sits in a `<template data-edition="cn">` so only amefys.cn shows it. `tests/paddle-policies.test.cjs`
 fails if a link to the page shows up on the global site again. The same policy forbids selling
 donations or sponsorship through Paddle: keep the Paddle checkout for Pro only.
 

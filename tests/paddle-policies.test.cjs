@@ -4,7 +4,7 @@
 // https://developer.paddle.com/embedded-billing-partner-skills/.well-known/skills/draft-seller-policies/SKILL.md
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { readFileSync } = require('node:fs')
+const { readFileSync, existsSync } = require('node:fs')
 const { resolve } = require('node:path')
 
 const read = (rel) => readFileSync(resolve(__dirname, '..', rel), 'utf8')
@@ -60,7 +60,7 @@ test('amefys.com offers no consulting: the studio page is amefys.cn only', () =>
   const { readdirSync, statSync } = require('node:fs')
   const { join } = require('node:path')
   const root = resolve(__dirname, '..')
-  const skip = new Set(['node_modules', '.git', '.claude', 'preview', 'bp', 'bp-beta', '_generator', 'studio', 'tests'])
+  const skip = new Set(['node_modules', '.git', '.claude', 'preview', 'bp', 'bp-beta', '_generator', '_studio', 'tests'])
   const pages = []
   ;(function walk(dir) {
     for (const name of readdirSync(dir)) {
@@ -76,7 +76,11 @@ test('amefys.com offers no consulting: the studio page is amefys.cn only', () =>
     assert.doesNotMatch(global, /studio\/|技术咨询|工作室能帮你/, file)
   }
   assert.doesNotMatch(read('sitemap.xml'), /studio/)
-  assert.match(read('.github/workflows/pages.yml'), /run: rm -rf studio/)
+  // GitHub Pages builds this repo with Jekyll, which leaves out directories that start with an
+  // underscore (as it does _generator/): _studio/ is in the repo and not on amefys.com.
+  assert.ok(!existsSync(resolve(__dirname, '..', 'studio')), 'studio/ would be published on amefys.com')
+  assert.ok(existsSync(resolve(__dirname, '..', '_studio', 'index.html')))
+  assert.ok(!existsSync(resolve(__dirname, '..', '.nojekyll')), '.nojekyll would publish _studio/')
   // amefys.cn still reaches it from the homepage.
   assert.ok(read('index.html').includes('<template data-edition="cn"><a href="/studio/">服务</a></template>'))
 })
