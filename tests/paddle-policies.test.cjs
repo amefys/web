@@ -54,3 +54,29 @@ test('Paddle wording stays off amefys.cn: every mention sits in a global-only bl
     assert.doesNotMatch(cn, /Paddle|PayPal/, rel)
   }
 })
+
+test('amefys.com offers no consulting: the studio page is amefys.cn only', () => {
+  // Paddle rejected the domain for "Human Services/Consulting or Advisory Services" (2026-12-27).
+  const { readdirSync, statSync } = require('node:fs')
+  const { join } = require('node:path')
+  const root = resolve(__dirname, '..')
+  const skip = new Set(['node_modules', '.git', '.claude', 'preview', 'bp', 'bp-beta', '_generator', 'studio', 'tests'])
+  const pages = []
+  ;(function walk(dir) {
+    for (const name of readdirSync(dir)) {
+      if (skip.has(name)) continue
+      const full = join(dir, name)
+      if (statSync(full).isDirectory()) walk(full)
+      else if (name.endsWith('.html')) pages.push(full)
+    }
+  })(root)
+  assert.ok(pages.length > 200, `expected the whole site, got ${pages.length} files`)
+  for (const file of pages) {
+    const global = readFileSync(file, 'utf8').replace(/<template data-edition="cn">[\s\S]*?<\/template>/g, '')
+    assert.doesNotMatch(global, /studio\/|技术咨询|工作室能帮你/, file)
+  }
+  assert.doesNotMatch(read('sitemap.xml'), /studio/)
+  assert.match(read('.github/workflows/pages.yml'), /run: rm -rf studio/)
+  // amefys.cn still reaches it from the homepage.
+  assert.ok(read('index.html').includes('<template data-edition="cn"><a href="/studio/">服务</a></template>'))
+})

@@ -44,6 +44,16 @@ every release cut in the `amefys` repo:
 Download links stay channel-relative (`/dl/...`, `/dl/beta/...`) so they
 never need editing.
 
+## Studio page (`studio/`) is amefys.cn only
+
+Paddle (card and PayPal checkout on amefys.com) rejected the domain on 2026-12-27 because it
+offered consulting, which its acceptable use policy does not allow on a selling domain. So
+amefys.com no longer serves `studio/`: `pages.yml` deletes the directory before publishing, and
+every link to it sits in a `<template data-edition="cn">` so only amefys.cn shows it. The source
+stays here because the mainland mirror is built from this tree. `tests/paddle-policies.test.cjs`
+fails if a link to the page shows up on the global site again. The same policy forbids selling
+donations or sponsorship through Paddle: keep the Paddle checkout for Pro only.
+
 ## Guestbook (`guestbook.html`, `en/guestbook.html`)
 
 Waline client + a self-hosted worker (`waline.amefys.com`, see the

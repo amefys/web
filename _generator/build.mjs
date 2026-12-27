@@ -653,7 +653,6 @@ function renderSitemap(heroFiles, itemFiles, prev = new Map()) {
     { loc: `${SITE}/en/guestbook.html`, priority: '0.5' },
     { loc: `${SITE}/packs/`, priority: '0.7' },
     { loc: `${SITE}/guides/vb-cable/`, priority: '0.7' },
-    { loc: `${SITE}/studio/`, priority: '0.6' },
     { loc: `${SITE}/blog/`, priority: '0.7' },
     { loc: `${SITE}/blog/afdian-payment-integration.html`, priority: '0.6' },
     { loc: `${SITE}/blog/china-reachability.html`, priority: '0.6' },

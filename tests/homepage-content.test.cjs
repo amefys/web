@@ -95,7 +95,7 @@ for (const [lang, html] of Object.entries(PAGES)) {
     assert.match(nav, lang === 'zh' ? /<a href="donate\.html">捐助<\/a>/ : /<a href="donate\.html">Donate<\/a>/)
     assert.doesNotMatch(nav, /donate\.html"[^>]*role="menuitem"/)
     const direct = lang === 'zh'
-      ? [['#faq', '常见问题'], ['/blog/', '技术博客'], ['/studio/', '服务']]
+      ? [['#faq', '常见问题'], ['/blog/', '技术博客']]
       : [['#faq', 'FAQ']]
     for (const [href, label] of direct) {
       assert.match(nav, new RegExp(`<a href="${href.replace('/', '\\/')}">${label}<\\/a>`))

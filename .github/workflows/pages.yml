@@ -30,6 +30,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # The studio page (consulting) is amefys.cn-only. Paddle, the Merchant of Record for card
+      # and PayPal orders on amefys.com, rejected the domain for offering consulting (2026-12-27).
+      # The source stays in this repo because scripts/cn/mirror-site.ts (amefys repo) builds
+      # amefys.cn from this tree; links to it sit in cn-only templates (tests/paddle-policies).
+      - name: Leave the studio page out of amefys.com
+        run: rm -rf studio
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
