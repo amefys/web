@@ -197,8 +197,8 @@
       <div class="eyebrow">隐私政策</div>
       <h1>你的数据，你做主</h1>
       <p>用最简单的话说清楚：我们收集了什么、为什么、给谁。</p>
-      <div class="updated" data-edition="global">生效日期：2026-11-26（上一版 2026-10-28）</div>
-      <p class="edition-note" data-edition="global"><strong>本次变更：</strong>官网接入百度统计，用于统计官网页面的访问量与来源（页面 URL、IP、UA、Cookie），不涉及你的 AMEFYS 账号数据；详见下方「使用的第三方服务」。</p>
+      <div class="updated" data-edition="global">生效日期：2026-12-27（上一版 2026-11-26）</div>
+      <p class="edition-note" data-edition="global"><strong>本次变更：</strong>新增用银行卡或 PayPal 订阅 Pro 的付款方式，这类订单由 Paddle 处理；写明了本政策的数据控制者。详见下方「使用的第三方服务」和「问题 / 投诉」。</p>
       <template data-edition="cn"><div class="updated">生效日期：2026-11-26（上一版 2026-11-06）</div><p class="edition-note"><strong>本次变更：</strong>官网接入百度统计，用于统计官网页面的访问量与来源（页面 URL、IP、UA、Cookie），不涉及你的 AMEFYS 账号数据；详见下方「使用的第三方服务」。</p></template>
       <!-- Edition blocks: elements whose data-edition is global show on amefys.com; template elements
            whose data-edition is cn hold the amefys.cn wording. scripts/cn/mirror-site.ts (amefys repo) unwraps the templates and drops the global
@@ -401,6 +401,7 @@
           <tr><td>OpenDota API</td><td>（可选）读取你的 Steam 公开对局战绩</td><td><a href="https://www.opendota.com/api-keys" target="_blank" rel="noopener" class="link">opendota.com</a></td></tr>
           <tr><td>Sentry（可选）</td><td>崩溃栈 + 设备 OS 版本 + 部分 OCR 失败类别的计数</td><td><a href="https://sentry.io/privacy/" target="_blank" rel="noopener" class="link">sentry.io/privacy</a></td></tr>
           <tr><td>爱发电（afdian.com）</td><td>购买 Pro 会员时的付款；我们只收到订单号、金额、付款人的爱发电账号 ID 和你填写的留言，<strong>看不到你的手机号、邮箱和支付信息</strong></td><td><a href="https://afdian.com" target="_blank" rel="noopener" class="link">afdian.com</a></td></tr>
+          <tr><td>Paddle（paddle.com）</td><td>用银行卡或 PayPal 订阅 Pro 时的付款。Paddle 是这类订单的登记商户（Merchant of Record），由它收集你的付款信息、账单邮箱和所在国家并代缴税费；我们只收到订单号、金额、国家、订阅状态和付款时填的邮箱，<strong>看不到你的卡号</strong></td><td><a href="https://www.paddle.com/legal/privacy" target="_blank" rel="noopener" class="link">paddle.com/legal/privacy</a></td></tr>
           <tr><td>Cloudflare</td><td>主题资源下载（英雄/装备图标已从 Steam CDN 直取，不经 CF）</td><td><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener" class="link">cloudflare.com/privacy</a></td></tr>
           <tr><td>Cloudflare Workers / D1 / Turnstile</td><td>官网留言板和技术博客评论：留言内容、昵称、邮箱、IP、UA；Turnstile 人机验证会向 Cloudflare 发送浏览器特征</td><td><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener" class="link">cloudflare.com/privacy</a></td></tr>
           <tr><td>百度统计（官网访问分析）</td><td>官网页面的浏览量、访问来源、页面 URL、IP、UA 和 Cookie 标识符；<strong>不收集你的 AMEFYS 账号信息</strong>，仅用于了解官网访问情况</td><td><a href="https://tongji.baidu.com/web/help/article?id=330&type=0" target="_blank" rel="noopener" class="link">tongji.baidu.com</a></td></tr>
@@ -488,6 +489,7 @@
     <!-- 联系 -->
     <section class="s">
       <h2>问题 / 投诉</h2>
+      <p>本政策所说的「我们」，是 AMEFYS 的经营者：一位以 AMEFYS 名义经营的个人开发者，所在地中国上海。你的个人数据由我们决定怎么处理，我们就是这些数据的控制者。</p>
       <p>隐私相关问题、删除请求、数据导出 — 都发到 <a href="mailto:amefys@gmail.com?subject=AMEFYS%20隐私问题" class="link">amefys@gmail.com</a>。我们会在 7 个工作日内回复。</p>
       <template data-edition="cn"><p>依据《中华人民共和国个人信息保护法》，你有权查阅、复制、更正、补充、删除你的个人信息，有权撤回同意（关闭对应功能即可），有权注销账号，也有权要求我们解释本政策。以上请求都可以发到上面的邮箱；我们在 15 个工作日内处理。对处理结果有异议的，可以向个人信息保护主管部门投诉。</p></template>
       <p>合规说明：<a href="compliance.html" class="link">compliance.html</a> · 致谢：<a href="credits.html" class="link">credits.html</a></p>
@@ -503,6 +505,7 @@
       <a href="credits.html">致谢</a>
       <a href="compliance.html">合规</a>
       <a href="licenses.html">许可</a>
+      <a href="terms.html">条款</a>
       <a href="refund.html">退款</a>
       <a href="mailto:amefys@gmail.com">联系</a>
     </div>
