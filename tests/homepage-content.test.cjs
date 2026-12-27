@@ -159,3 +159,29 @@ for (const [lang, html] of Object.entries(PAGES)) {
     assert.match(html, /maxTouchPoints > 1/)
   })
 }
+
+// 2026-12-27: the tour ("软件里在哪，这里就在哪") still drew the pre-1.8 menu: 资料库 as its own
+// entry, chat translation and BP under settings, an MMR figure, 127 heroes / 491 items, ban
+// suggestions. It follows amefys src/renderer/src/layouts/AppShell.tsx (NAV_ITEMS, SETTINGS_NAV)
+// and src/shared/data/{heroes,items}.json.
+test('zh: the feature tour follows the 1.8 app menu', () => {
+  const html = PAGES.zh
+  const tour = html.slice(html.indexOf('<section id="features-v2"'), html.indexOf('</section>', html.indexOf('id="account"')))
+  const nav = tour.slice(tour.indexOf('id="d-nav"'), tour.indexOf('</nav>'))
+  const top = [...nav.matchAll(/<a href="#[a-z]+" data-sec="[a-z]+"><i class="dot"><\/i><span class="ico">[^<]*<\/span>([^<]+)</g)].map((m) => m[1])
+  assert.deepEqual(top, ['首页', '聊天翻译', '游戏中', '对局记录', 'BP 推荐', '设置'])
+  // every menu link lands on a block, and the anchors other pages link to still exist
+  for (const [, id] of nav.matchAll(/href="#([a-z]+)"/g)) assert.match(tour, new RegExp(`id="${id}"`), id)
+  for (const id of ['draft', 'trash', 'assist', 'skins']) assert.match(tour, new RegExp(`id="${id}"`), id)
+  const t = text(tour)
+  assert.doesNotMatch(t, /MMR|127 位|491 件|建议禁/)
+  assert.match(t, /128 位英雄、508 件装备/)
+  assert.doesNotMatch(text(html), /建议禁/)
+  // pictures exist, and none is a pre-1.8 capture
+  const imgs = [...tour.matchAll(/<img[^>]+src="(assets\/showcase\/[^"]+)"/g)].map((m) => m[1])
+  assert.ok(imgs.length >= 12)
+  for (const src of imgs) {
+    assert.match(src, /\/v18-/, src)
+    assert.ok(existsSync(resolve(__dirname, '..', src)), src)
+  }
+})
