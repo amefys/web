@@ -42,5 +42,6 @@ test('the loader stays a no-op until the site ID is configured', () => {
 
 test('analytics is disclosed in the privacy policy for both editions', () => {
   const privacy = readFileSync(join(ROOT, 'privacy.html'), 'utf8')
-  assert.ok(privacy.split('百度统计').length - 1 >= 3)
+  // one row in each edition's third-party table
+  assert.ok(privacy.split('百度统计').length - 1 >= 2)
 })

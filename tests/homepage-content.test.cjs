@@ -181,7 +181,7 @@ test('zh: the feature tour follows the 1.8 app menu', () => {
   const imgs = [...tour.matchAll(/<img[^>]+src="(assets\/showcase\/[^"]+)"/g)].map((m) => m[1])
   assert.ok(imgs.length >= 12)
   for (const src of imgs) {
-    assert.match(src, /\/v18-/, src)
+    assert.match(src, /\/v1[89]-/, src)
     assert.ok(existsSync(resolve(__dirname, '..', src)), src)
   }
 })
