@@ -85,3 +85,17 @@ test('stats.json carries aggregates only', async () => {
   assert.deepEqual(Object.keys(stats).sort(), ['asOf', 'bp', 'downloads', 'releases', 'schema', 'users'])
   assert.doesNotMatch(JSON.stringify(stats), /supabase|token|@/i)
 })
+
+test('the professional matches are copied whole or not at all', async () => {
+  const { copyProMatches, PRO_KEY } = await load()
+  const put = []
+  const cdn = { put: async (key, body) => put.push([key, body]) }
+  const whole = `{"at":1,"games":["${'x'.repeat(10_000)}"]}`
+  const from = (body, status = 200) => async () => new Response(body, { status })
+  await copyProMatches(from(whole), cdn, NOW)
+  assert.deepEqual(put, [[PRO_KEY, whole]])
+  for (const bad of [from(whole, 404), from(whole.slice(0, -1)), from('{"at":1,"games":[]}'), from('<html>')]) {
+    await assert.rejects(copyProMatches(bad, cdn, NOW))
+  }
+  assert.equal(put.length, 1)
+})

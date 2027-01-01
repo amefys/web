@@ -17,6 +17,9 @@
  * Every source is optional: a failed read keeps the previous value, so the page
  * never shows a blank or a drop caused by an outage. Only aggregates are stored.
  *
+ * It also copies pro/matches.json (professional matches, made hourly by ali-99: amefys repo
+ * deploy/cn/pro-matches) from the mainland CDN, so that server needs no Cloudflare key.
+ *
  * Deploy: worker/deploy-site-stats.sh. Bindings: R2 `amefys-cdn` as CDN.
  * Secrets: SUPABASE_URL, SUPABASE_SERVICE_KEY, CF_API_TOKEN (Account Analytics: Read);
  * var CF_ACCOUNT_ID.
@@ -24,6 +27,7 @@
 
 export const STATS_KEY = 'stats.json'
 export const STATE_KEY = 'stats/state.json'
+export const PRO_KEY = 'pro/matches.json'
 const CDN = 'https://cdn.amefys.com'
 const INSTALLERS = "('AMEFYS-Setup.exe','AMEFYS.dmg')"
 /** Analytics Engine ingestion lags a little; never count the last few minutes. */
@@ -151,6 +155,16 @@ export async function collect({ fetch, now, state, env }) {
   return { state: next, stats, errors }
 }
 
+/** Anything but a whole, newer list leaves the present one alone. */
+export async function copyProMatches(fetch, cdn, now) {
+  const res = await fetch(`https://cdn.amefys.cn/${PRO_KEY}?h=${Math.floor(now / 3_600_000)}`)
+  const body = await res.text()
+  if (!res.ok || !body.startsWith('{"at":') || !body.endsWith('}') || body.length < 10_000) {
+    throw new Error(`pro matches → HTTP ${res.status}, ${body.length} characters`)
+  }
+  await cdn.put(PRO_KEY, body, { httpMetadata: { contentType: 'application/json' } })
+}
+
 async function run(env) {
   let state = null
   const obj = await env.CDN.get(STATE_KEY)
@@ -167,5 +181,6 @@ async function run(env) {
 export default {
   async scheduled(_event, env, ctx) {
     ctx.waitUntil(run(env))
+    ctx.waitUntil(copyProMatches(fetch, env.CDN, Date.now()))
   }
 }
