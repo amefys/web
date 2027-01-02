@@ -199,7 +199,7 @@
       <p>用最简单的话说清楚：我们收集了什么、为什么、给谁。</p>
       <div class="updated" data-edition="global">生效日期：2026-12-29（上一版 2026-12-27）</div>
       <p class="edition-note" data-edition="global"><strong>本次变更：</strong>1.9.0 起，对局里的外语聊天会自动翻译（默认开启，可关闭）：收到的消息文字会发给翻译引擎；详见下方「翻译 API 怎么处理你的数据」。</p>
-      <template data-edition="cn"><div class="updated">生效日期：2026-12-29（上一版 2026-11-26）</div><p class="edition-note"><strong>本次变更：</strong>1.9.0 起，对局里的外语聊天会自动翻译（默认开启，可关闭）：收到的消息文字会发给翻译引擎；详见下方「翻译 API 怎么处理你的数据」。</p></template>
+      <template data-edition="cn"><div class="updated">生效日期：2027-01-02（上一版 2026-12-29）</div><p class="edition-note"><strong>本次变更：</strong>新增「邀请好友」，为发放和收回奖励，会记录谁填了谁的邀请码、对应哪笔订单。邀请人看不到你的邮箱、账号和购买内容，详见「数据保留期」。</p></template>
       <!-- Edition blocks: elements whose data-edition is global show on amefys.com; template elements
            whose data-edition is cn hold the amefys.cn wording. scripts/cn/mirror-site.ts (amefys repo) unwraps the templates and drops the global
            blocks when it builds amefys.cn — one source, two editions. Keep ids out of templates. -->
@@ -472,7 +472,7 @@
         <li><strong>Sentry 崩溃报告</strong>：Sentry 默认 30 天，我们不延长</li>
         <li><strong>OCR 诊断记录</strong>：30 天后自动清除；注销账号时一并删除</li>
         <li><strong>订单记录</strong>：保留 3 年用于对账；注销账号后不再关联账号</li>
-        <template data-edition="cn"><li><strong>邀请记录</strong>：你的邀请码，以及谁填了谁的邀请码、对应哪笔订单，用来发放和收回奖励。邀请人只能看到「好友 1」这样的序号和到账状态，看不到你的邮箱、账号和购买内容。保留到邀请人注销账号；你注销后，这条记录不再关联你的账号</li></template>
+        <template data-edition="cn"><li><strong>邀请记录</strong>：你的邀请码，以及谁填了谁的邀请码、对应哪笔订单，用来发放和收回奖励。邀请人只能看到「好友 1」这样的序号和到账状态，看不到你的邮箱、账号和购买内容。和订单记录一样保留 3 年；任何一方注销账号后，这条记录不再关联他的账号</li></template>
       </ul>
     </section>
 
